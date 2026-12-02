@@ -1,0 +1,15 @@
+---
+- name: Install Node.js and npm
+  ansible.builtin.apt:
+    name:
+      - nodejs
+      - npm
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+# shortcut: install-once guard, rerun the role after bumping the version.
+- name: Install opencode
+  ansible.builtin.command:
+    cmd: npm install --global "opencode-ai@{{ devbox_opencode_version }}"
+    creates: /usr/local/bin/opencode

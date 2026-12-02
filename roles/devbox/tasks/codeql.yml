@@ -1,0 +1,26 @@
+---
+# shortcut: x86_64 only, add an ARM bundle lookup when CodeQL publishes one.
+- name: Require an x86_64 host for CodeQL
+  ansible.builtin.assert:
+    that:
+      - ansible_architecture == "x86_64"
+    fail_msg: "CodeQL CLI bundles are published for x86_64 Linux only."
+
+- name: Download the CodeQL bundle
+  ansible.builtin.get_url:
+    url: "{{ devbox_codeql_release_base }}/codeql-bundle-v{{ devbox_codeql_version }}/codeql-bundle-linux64.tar.gz"
+    dest: /tmp/codeql-bundle.tar.gz
+    mode: "0600"
+
+- name: Extract the CodeQL bundle
+  ansible.builtin.unarchive:
+    src: /tmp/codeql-bundle.tar.gz
+    dest: /opt
+    remote_src: true
+    creates: /opt/codeql/codeql
+
+- name: Link codeql into PATH
+  ansible.builtin.file:
+    src: /opt/codeql/codeql
+    dest: /usr/local/bin/codeql
+    state: link

@@ -1,0 +1,21 @@
+---
+- name: Install Python virtualenv support
+  ansible.builtin.apt:
+    name:
+      - python3-venv
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Install semgrep in an isolated virtualenv
+  ansible.builtin.pip:
+    name: "semgrep=={{ devbox_semgrep_version }}"
+    state: present
+    virtualenv: /opt/semgrep
+    virtualenv_command: python3 -m venv
+
+- name: Link semgrep into PATH
+  ansible.builtin.file:
+    src: /opt/semgrep/bin/semgrep
+    dest: /usr/local/bin/semgrep
+    state: link
