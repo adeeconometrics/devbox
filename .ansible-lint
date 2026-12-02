@@ -1,0 +1,10 @@
+---
+# production profile enables the strictest security and maintainability rules.
+profile: production
+
+exclude_paths:
+  - .code-review-graph/
+  - .github/
+
+# Ansible content only; these paths hold tooling, not playbooks.
+strict: true
