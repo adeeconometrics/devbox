@@ -27,6 +27,28 @@ Isolation is per-project: one VM per workspace, no shared home directory, no hos
 
 Adding a module is adding a role. No core changes required.
 
+## Baseline role
+
+`roles/devbox` is the first module. It always installs git, openssh, curl, and neovim, and can optionally add semgrep, CodeQL, and opencode.
+
+```sh
+ansible-playbook playbooks/site.yml -i localhost, -c local
+
+# with optional modules
+ansible-playbook playbooks/site.yml -i localhost, -c local \
+  -e devbox_install_semgrep=true \
+  -e devbox_install_codeql=true \
+  -e devbox_install_opencode=true
+```
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `devbox_install_semgrep` | `false` | Semgrep in an isolated virtualenv |
+| `devbox_install_codeql` | `false` | CodeQL CLI bundle (x86_64 only) |
+| `devbox_install_opencode` | `false` | opencode via npm |
+
+Run `ansible-lint` and `semgrep scan --config auto` locally, or let CI do both.
+
 ## Agent sessions
 
 An agent session runs inside the project VM with the same filesystem, tools, and secrets the project itself uses. The repo is mounted read-write; the rest of the host is not visible. Agent configuration is a module, so the same manifest works across agents.
