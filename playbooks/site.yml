@@ -1,0 +1,6 @@
+---
+- name: Provision the devbox workspace
+  hosts: all
+  become: true
+  roles:
+    - devbox

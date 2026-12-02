@@ -1,0 +1,25 @@
+---
+# Required core modules.
+devbox_packages_git:
+  - git
+
+devbox_packages_openssh:
+  - openssh-client
+  - openssh-server
+
+devbox_packages_curl:
+  - curl
+
+devbox_packages_neovim:
+  - neovim
+
+# Optional modules.
+devbox_install_semgrep: false
+devbox_install_codeql: false
+devbox_install_opencode: false
+
+devbox_semgrep_version: "1.95.0"
+devbox_codeql_version: "2.20.1"
+devbox_codeql_release_base: "https://github.com/github/codeql-action/releases/download"
+# shortcut: unpinned agent runtime, pin once the release cadence stabilizes.
+devbox_opencode_version: "latest"

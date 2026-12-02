@@ -1,0 +1,16 @@
+---
+galaxy_info:
+  role_name: devbox
+  author: devbox
+  description: Baseline developer workspace for isolated agent sessions.
+  license: MIT
+  min_ansible_version: "2.17"
+  platforms:
+    - name: Ubuntu
+      versions:
+        - noble
+  galaxy_tags:
+    - development
+    - tooling
+
+dependencies: []

@@ -1,0 +1,30 @@
+---
+- name: Require a Debian-family host
+  ansible.builtin.assert:
+    that:
+      - ansible_os_family == "Debian"
+    fail_msg: "devbox currently supports Debian and Ubuntu only."
+
+- name: Configure git
+  ansible.builtin.include_tasks: git.yml
+
+- name: Configure openssh
+  ansible.builtin.include_tasks: openssh.yml
+
+- name: Configure curl
+  ansible.builtin.include_tasks: curl.yml
+
+- name: Configure neovim
+  ansible.builtin.include_tasks: neovim.yml
+
+- name: Configure semgrep
+  ansible.builtin.include_tasks: semgrep.yml
+  when: devbox_install_semgrep | bool
+
+- name: Configure codeql
+  ansible.builtin.include_tasks: codeql.yml
+  when: devbox_install_codeql | bool
+
+- name: Configure opencode
+  ansible.builtin.include_tasks: opencode.yml
+  when: devbox_install_opencode | bool
