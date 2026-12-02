@@ -47,7 +47,7 @@ ansible-playbook playbooks/site.yml -i localhost, -c local \
 | `devbox_install_codeql` | `false` | CodeQL CLI bundle (x86_64 only) |
 | `devbox_install_opencode` | `false` | opencode via npm |
 
-Run `ansible-lint` and `semgrep scan --config auto` locally, or let CI do both.
+Run `ansible-lint` and `semgrep scan --config p/ci` locally, or let CI do both.
 
 ## Agent sessions
 
