@@ -1,0 +1,7 @@
+---
+- name: Install git
+  ansible.builtin.apt:
+    name: "{{ devbox_packages_git }}"
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
